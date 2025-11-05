@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Residential Design Services | CRC Builders Massachusetts</title>
+    <meta name="description" content="Expert architectural design for new homes, additions, and complex roofs. Get permit-ready blueprints, foundation plans, and detailed layouts tailored to your property.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #1e5a8e;
+            --accent: #3b82f6;
+            --light: #f8f8f8;
+            --white: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links > li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .nav-links > li > a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links > li > a:hover::after {
+            width: 100%;
+        }
+
+        /* Dropdown Styles */
+        .dropdown-arrow {
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 220px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            margin-top: 1rem;
+        }
+
+        .has-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.7rem 1.5rem;
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu a::after {
+            display: none;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--light);
+            color: var(--secondary);
+            padding-left: 2rem;
+        }
+
+        .cta-button {
+            background: var(--secondary);
+            color: var(--white) !important;
+            padding: 0.7rem 1.8rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: #164570;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 90, 142, 0.3);
+        }
+
+        .cta-button::after {
+            display: none;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: var(--white);
+            padding: 80px 20px 20px;
+            transition: right 0.3s ease;
+            z-index: 1000;
+            box-shadow: -2px 0 20px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+        }
+
+        .mobile-nav li {
+            margin-bottom: 15px;
+        }
+
+        .mobile-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-nav .dropdown-content {
+            display: none;
+            padding-left: 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .mobile-nav .dropdown-content.active {
+            display: block;
+            max-height: 500px; /* Large enough to fit content */
+        }
+
+        .mobile-nav .has-dropdown > a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mobile-nav .dropdown-content a {
+            padding: 10px 0;
+            font-size: 1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .mobile-nav .dropdown-arrow {
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .page-hero {
+            margin-top: 80px;
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-image {
+            height: 400px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        section {
+            padding: 5rem 5%;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+        }
+
+        .main-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 2rem 0 1rem;
+        }
+
+        .main-content p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .features-list li {
+            padding: 1rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 120px;
+        }
+
+        .info-box {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .info-box h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .info-box ul {
+            list-style: none;
+        }
+
+        .info-box li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+        }
+
+        .cta-box {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .cta-box h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+
+        .btn-white {
+            display: inline-block;
+            background: var(--white);
+            color: var(--secondary);
+            padding: 0.9rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .other-services {
+            background: var(--light);
+            padding: 4rem 5%;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text);
+            display: block;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="../index.html" class="logo">CRC BUILDERS</a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="#services">
+                        Services
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="services-page.html">Residential Design</a>
+                        <a href="home-building-page.html">Home Building</a>
+                        <a href="remodeling-page.html">Remodeling & Additions</a>
+                        <a href="home-repairs-page.html">Home Repairs</a>
+                        <a href="carpentry-page.html">Carpentry</a>
+                        <a href="roofing-page.html">Roofing</a>
+                    </div>
+                </li>
+                <li class="has-dropdown">
+                    <a href="../Projects pages/projects.html">
+                        Projects
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="../Projects pages/project-weston.html">Weston Custom Home</a>
+                        <a href="../Projects pages/project-dover.html">Dover Luxury Home</a>
+                        <a href="../Projects pages/project-dresser-hill.html">Dresser Hill Home</a>
+                        <a href="../Projects pages/project-cochituate.html">Lake Cochituate Home</a>
+                        <a href="../Projects pages/project-ridge-farm.html">Ridge Farm Estates</a>
+                        <a href="../Projects pages/projects.html">View All Projects →</a>
+                    </div>
+                </li>
+                <li><a href="../about-page.html">About</a></li>
+                <li><a href="https://www.homeadvisor.com/rated.CRCBuilders.30998281.html" target="_blank">Reviews</a></li>
+                <li><a href="../contact page.html" class="cta-button">Get a Quote</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="#">
+                        Services
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="services-page.html">Residential Design</a>
+                        <a href="home-building-page.html">Home Building</a>
+                        <a href="remodeling-page.html">Remodeling & Additions</a>
+                        <a href="home-repairs-page.html">Home Repairs</a>
+                        <a href="carpentry-page.html">Carpentry</a>
+                        <a href="roofing-page.html">Roofing</a>
+                    </div>
+                </li>
+                <li class="has-dropdown">
+                    <a href="../Projects pages/projects.html">
+                        Projects
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="../Projects pages/project-weston.html">Weston Custom Home</a>
+                        <a href="../Projects pages/project-dover.html">Dover Luxury Home</a>
+                        <a href="../Projects pages/project-dresser-hill.html">Dresser Hill Home</a>
+                        <a href="../Projects pages/project-cochituate.html">Lake Cochituate Home</a>
+                        <a href="../Projects pages/project-ridge-farm.html">Ridge Farm Estates</a>
+                        <a href="../Projects pages/projects.html">View All Projects →</a>
+                    </div>
+                </li>
+                <li><a href="../about-page.html">About</a></li>
+                <li><a href="https://www.homeadvisor.com/rated.CRCBuilders.30998281.html" target="_blank">Reviews</a></li>
+                <li><a href="../contact page.html">Get a Quote</a></li>
+            </ul>
+        </div>
+        <div class="overlay"></div>
+    </header>
+
+    <section class="page-hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>🏡 Residential Design</h1>
+                <p>Expert architectural design for new homes, additions, and complex roofs. Get permit-ready blueprints, foundation plans, and detailed layouts tailored to your property.</p>
+            </div>
+            <div class="hero-image">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+                    <image href="../assets/images/service/residential-design.png" 
+                        x="0" y="0" 
+                        width="600" height="400"
+                        preserveAspectRatio="xMidYMid slice" />
+                    <!-- <rect fill="#dbeafe" width="600" height="400"/> -->
+                    <!-- <text x="50%" y="50%" font-size="24" fill="#1e5a8e" text-anchor="middle" dy=".3em">Architectural Design Image</text> -->
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="content-grid">
+                <div class="main-content">
+                    <h3>Complete Architectural Planning</h3>
+                    <p>Our Residential Design services provide full architectural plans for new homes, additions, and exterior structures. From concept sketches to permit-ready blueprints, we create designs that are practical, aesthetic, and fully compliant with local building codes.</p>
+
+                    <h3>What We Do</h3>
+                    <ul class="features-list">
+                        <li><strong>Custom House Plans</strong> — Complete floor plans, elevations, and roof structures designed for your lot and lifestyle</li>
+                        <li><strong>Complex Roof Systems</strong> — Hipped, gabled, and multi-plane roofs with precise structural calculations</li>
+                        <li><strong>Deck & Exterior Structure Design</strong> — Integrated decks, porches, and outdoor living extensions that flow seamlessly with the home</li>
+                        <li><strong>Foundation & Structural Layouts</strong> — Engineered plans for slabs, crawlspaces, and full basements</li>
+                        <li><strong>Permitting & Coordination</strong> — Ready-to-submit design sets with energy and code compliance support</li>
+                    </ul>
+
+                    <h3>Our Deliverables</h3>
+                    <p>When you work with CRC Builders for residential design, you receive comprehensive documentation including:</p>
+                    <ul class="features-list">
+                        <li>CAD and PDF drawing sets</li>
+                        <li>Structural and foundation details</li>
+                        <li>Site-specific code notes</li>
+                        <li>Complete permit application package</li>
+                    </ul>
+
+                    <h3>Why Accurate Design Matters</h3>
+                    <p>Accurate, buildable design minimizes on-site changes, saves money, and ensures a smooth transition from paper to construction. Our designs are created by experienced builders who understand the practical realities of construction, not just theoretical architecture.</p>
+                </div>
+
+                <aside class="sidebar">
+                    <div class="info-box">
+                        <h4>Service Highlights</h4>
+                        <ul>
+                            <li>✓ Permit-ready blueprints</li>
+                            <li>✓ Code compliant designs</li>
+                            <li>✓ Custom to your property</li>
+                            <li>✓ Structural calculations included</li>
+                            <li>✓ Fast turnaround time</li>
+                        </ul>
+                    </div>
+
+                    <div class="cta-box">
+                        <h4>Ready to Start Your Design?</h4>
+                        <p>Get a free consultation and discuss your project with our expert team.</p>
+                        <a href="../contact page.html" class="btn-white">Request a Quote</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="other-services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Other Services</h2>
+                <p>Explore our full range of construction services</p>
+            </div>
+            <div class="services-grid">
+                <a href="home-building-page.html" class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Home Building</h3>
+                    <p>Complete custom home construction from foundation to finish</p>
+                </a>
+
+                <a href="remodeling-page.html" class="service-card">
+                    <div class="service-icon">🔨</div>
+                    <h3>Remodeling</h3>
+                    <p>Transform your home with additions and renovations</p>
+                </a>
+
+                <a href="home-repairs-page.html" class="service-card">
+                    <div class="service-icon">🧱</div>
+                    <h3>Home Repairs</h3>
+                    <p>Expert structural repairs and disaster restoration</p>
+                </a>
+
+                <a href="carpentry-page.html" class="service-card">
+                    <div class="service-icon">🪚</div>
+                    <h3>Carpentry</h3>
+                    <p>Decks, garages, and custom carpentry work</p>
+                </a>
+
+                <a href="roofing-page.html" class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Roofing</h3>
+                    <p>New roofs, re-shingling, and roof repairs</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CRC BUILDERS</h3>
+                <p>Expert home construction, remodeling, and design services throughout Massachusetts. Building quality homes since 1991.</p>
+                <p><strong>Phone:</strong> (508) 250-8335<br>
+                <strong>Email:</strong> crcbuilders@live.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="services-page.html">Residential Design</a></li>
+                    <li><a href="home-building-page.html">Home Building</a></li>
+                    <li><a href="remodeling-page.html">Remodeling</a></li>
+                    <li><a href="home-repairs-page.html">Home Repairs</a></li>
+                    <li><a href="carpentry-page.html">Carpentry</a></li>
+                    <li><a href="roofing-page.html">Roofing</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul class="footer-links">
+                    <li><a href="../about-page.html">About Us</a></li>
+                    <li><a href="../Projects pages/projects.html">Our Projects</a></li>
+                    <li><a href="https://www.homeadvisor.com/rated.CRCBuilders.30998281.html" target="_blank">Reviews</a></li>
+                    <li><a href="../contact page.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Service Areas</h3>
+                <ul class="footer-links">
+                    <li>Norfolk County</li>
+                    <li>Suffolk County</li>
+                    <li>Middlesex County</li>
+                    <li>Worcester County</li>
+                    <li>Barnstable County</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CRC Builders. All rights reserved. Licensed and insured in Massachusetts.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileNav = document.querySelector('.mobile-nav');
+        const overlay = document.querySelector('.overlay');
+        const dropdowns = document.querySelectorAll('.mobile-nav .has-dropdown');
+
+        // Toggle mobile menu
+        if (mobileMenu) {
+            mobileMenu.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+                mobileNav.classList.toggle('active');
+                overlay.classList.toggle('active');
+                document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+                
+                // Reset all dropdowns and arrows when opening/closing mobile menu
+                dropdowns.forEach(dropdown => {
+                    const content = dropdown.querySelector('.dropdown-content');
+                    const arrow = dropdown.querySelector('.dropdown-arrow');
+                    content.classList.remove('active');
+                    if (arrow) arrow.style.transform = '';
+                });
+            });
+        }
+
+        // Close mobile menu when clicking overlay
+        if (overlay) {
+            overlay.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+
+        // Prevent clicks inside mobile nav from closing it
+        if (mobileNav) {
+            mobileNav.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        // Handle mobile dropdowns
+        dropdowns.forEach(dropdown => {
+            const link = dropdown.querySelector('a');
+            const content = dropdown.querySelector('.dropdown-content');
+            
+            // Handle clicks on dropdown toggles
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                // Close other dropdowns
+                dropdowns.forEach(otherDropdown => {
+                    if (otherDropdown !== dropdown) {
+                        const otherContent = otherDropdown.querySelector('.dropdown-content');
+                        const otherArrow = otherDropdown.querySelector('.dropdown-arrow');
+                        otherContent.classList.remove('active');
+                        if (otherArrow) otherArrow.style.transform = '';
+                    }
+                });
+                
+                // Toggle this dropdown
+                content.classList.toggle('active');
+                const arrow = link.querySelector('.dropdown-arrow');
+                if (arrow) {
+                    arrow.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : '';
+                }
+            });
+        });
+
+        // Only close mobile nav when clicking direct navigation links (not dropdown toggles)
+        if (mobileNav) {
+            mobileNav.querySelectorAll('a:not(.has-dropdown > a)').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    mobileNav.classList.remove('active');
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+    </script>
+</body>
+</html>

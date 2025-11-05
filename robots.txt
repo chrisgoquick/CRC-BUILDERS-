@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /services pages/
+Allow: /Projects pages/
+Allow: /assets/images/
+
+# Prevent indexing of certain files
+Disallow: /*.md$
+Disallow: /assets/images/pictures for projects/
+
+# Sitemap
+Sitemap: https://crcbuilders.company/sitemap.xml
